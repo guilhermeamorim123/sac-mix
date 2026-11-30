@@ -89,6 +89,7 @@ de fundo branco** girando em 3D, chips de spec pulando, cartela final com CTA (1
 - `python kinetic.py <pasta> preview 0.9,1.7,2.4,3.9,5.9,7.2,8.7,10.2,11.6,14.5` → confira `qa/_kinetic.jpg` (recorte limpo, textos inteiros, nada cortando o produto).
 - Render: `python kinetic.py <pasta>` e depois recomprimir para o Instagram:
   `ffmpeg -i kinetic.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -movflags +faststart -an final.mp4` (o grão deixa o bruto com ~190 Mbps).
+- **Encerramento com logo é PADRÃO em todo vídeo** (pedido do Guilherme, 2026-11-30): 14,5–16,5 s, logo da marca entra com overshoot + varredura de luz + linha na cor do tema, quadro parado. Vídeo total = **16,5 s**. Logo oficial em `motion-studio/_engine/brand/<marca>.png` (PNG transparente; `brand_logo` no kinetic.json, padrão `mixconecta`). Se o arquivo não existir o motor usa um logotipo provisório em texto — **avise isso na entrega**.
 - Textos CURTOS, caixa alta, verbos de ação. Paleta do tema em `temas.md` (Natal: field `#C8102E`, dark `#0B0B0D`, ink `#E9C46A`).
 
 ## Motor antigo (só se pedirem estilo calmo/cinematográfico)

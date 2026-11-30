@@ -19,7 +19,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as ndi
 import imageio_ffmpeg
 
-W, H, FPS, DUR = 1080, 1920, 30, 15.0
+W, H, FPS = 1080, 1920, 30
+OUTRO = 14.5          # início do encerramento com logo (padrão em todos os vídeos)
+DUR = 16.5            # 14,5–16,5 s: logo da marca
 ENGINE = os.path.dirname(os.path.abspath(__file__))
 BEAT = 0.5
 
@@ -185,6 +187,19 @@ def spin(prod, angle_deg, height):
     return im
 
 
+def sweep_light(t, t0, t1):
+    if not (t0 <= t <= t1):
+        return None
+    k = (t - t0) / (t1 - t0)
+    cx = -300 + k * (W + 600)
+    xs = np.arange(W)[None, :] + np.arange(H)[:, None] * 0.35
+    a = np.exp(-((xs - cx - 300) ** 2) / (2 * 90 ** 2)) * 60
+    lay = np.zeros((H, W, 4), np.uint8)
+    lay[..., 0:3] = 255
+    lay[..., 3] = a.astype(np.uint8)
+    return Image.fromarray(lay, "RGBA")
+
+
 def shadow(base, cx, cy, w, alpha=110):
     m = Image.new("L", (W, H), 0)
     ImageDraw.Draw(m).ellipse((cx - w / 2, cy - w * 0.07, cx + w / 2, cy + w * 0.07), fill=alpha)
@@ -224,8 +239,43 @@ class Kinetic:
         yy, xx = np.mgrid[0:H, 0:W]
         d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
         self.vig = Image.fromarray((np.clip(d - 0.55, 0, 1) * 150).astype(np.uint8), "L")
-        self.hits_flash = [0.5, 3.5, 6.5, 8.0, 12.5]
+        self.logo = self._load_logo(J.get("brand_logo", "mixconecta"))
+        self.hits_flash = [0.5, 3.5, 6.5, 8.0, 12.5, OUTRO]
         self.hits_shake = [0.5, 1.5, 3.5, 8.0, 8.5, 9.0, 9.5]
+
+    def _load_logo(self, brand):
+        """logo oficial em _engine/brand/<brand>.png (PNG com fundo transparente).
+        Sem arquivo: logotipo provisório em texto (avisar o Guilherme)."""
+        p = os.path.join(ENGINE, "brand", f"{brand}.png")
+        if os.path.exists(p):
+            lg = Image.open(p).convert("RGBA")
+            a = np.asarray(lg)
+            op = a[..., 3] > 128
+            lum = a[..., :3][op].mean() if op.any() else 255
+            self.logo_bg = (255, 255, 255) if lum < 110 else self.C["dark"]   # logo escura -> fundo claro
+            self.logo_placeholder = False
+            return lg
+        self.logo_placeholder = True
+        self.logo_bg = self.C["dark"]
+        name = {"mixconecta": "MIX CONECTA"}.get(brand, brand.upper())
+        return word(name, 150, (255, 255, 255))
+
+    def s_outro(self, u):
+        """encerramento padrão: logo entra com overshoot, varredura de luz, linha de destaque, fica parado."""
+        C = self.C
+        im = solid(self.logo_bg)
+        k = out_back(u / 0.45, 1.6)
+        lg = self.logo
+        s = min(1.0, (W * 0.62) / lg.width, 520 / lg.height)
+        paste(im, lg, W / 2, H / 2 - 30, s * (0.7 + 0.3 * k), clamp(u / 0.15))
+        lw = W * 0.34 * out_expo((u - 0.3) / 0.4)
+        if lw > 1:
+            ImageDraw.Draw(im).rectangle((W / 2 - lw / 2, H / 2 + lg.height * s / 2 + 30,
+                                          W / 2 + lw / 2, H / 2 + lg.height * s / 2 + 40), fill=C["field"])
+        sw = sweep_light(u, 0.35, 0.95)
+        if sw is not None:
+            im.alpha_composite(sw)
+        return im
 
     # ---- cenas (u = tempo local) ----
     def s_intro(self, u):  # 0-0.5 ponto pulsa e vira linha
@@ -419,8 +469,10 @@ class Kinetic:
             u = t - 11.0
             im = self.s_plate(2, u, [(0, 1.5, 1.3, 0.25, 0.42), (0.5, 1.4, 1.18, 0.62, 0.45), (1.0, 1.15, 1.0, 0.5, 0.5)])
             self.tag(im, J["plate_tags"][2], 60, 300, u, 0.1)
-        else:
+        elif t < OUTRO:
             im = self.s_end(t - 12.5)
+        else:
+            im = self.s_outro(t - OUTRO)
         # whip: blur + deslocamento no fim do plano / início do próximo
         if t >= 2.0 and t < 2.12 or t >= 6.5 and t < 6.62 or t >= 11.0 and t < 11.12:
             whip = 1 - (t % 0.5) / 0.12 if t % 0.5 < 0.12 else 0
@@ -473,8 +525,8 @@ def main():
     for i in range(int(DUR * FPS)):
         wr.send(np.asarray(K.frame(i / FPS)).tobytes())
     wr.close()
-    K.frame(14.5).save(os.path.join(folder, "capa_kinetic.jpg"), quality=92)
-    print("ok", out)
+    K.frame(14.2).save(os.path.join(folder, "capa_kinetic.jpg"), quality=92)
+    print("ok", out, "| logo PROVISÓRIA (falta _engine/brand/<marca>.png)" if K.logo_placeholder else "| logo oficial")
 
 
 if __name__ == "__main__":

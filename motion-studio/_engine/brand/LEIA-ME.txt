@@ -1,0 +1,2 @@
+Coloque aqui a logo oficial de cada marca como PNG com fundo transparente: <marca>.png (ex.: mixconecta.png).
+Logo escura -> encerramento em fundo branco; logo clara -> fundo escuro (automático).
