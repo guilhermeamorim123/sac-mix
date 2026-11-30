@@ -9,3 +9,4 @@
 */qa/
 */fonts/
 !_engine/fonts/
+!_engine/brand/*.png
