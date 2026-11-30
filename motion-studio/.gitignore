@@ -1,0 +1,11 @@
+# mídia pesada das peças fica local; o repo leva motor, configs e registros
+*.mp4
+*.webm
+*.png
+*.jpg
+*/ref/
+*/clips/
+*/keyframes/
+*/qa/
+*/fonts/
+!_engine/fonts/

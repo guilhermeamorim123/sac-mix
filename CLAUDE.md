@@ -234,6 +234,7 @@ All workflow instructions live in their respective SKILL.md files (`.claude/skil
 | WhatsApp Digest           | "Ver minhas mensagens do WhatsApp" or `/cos-whatsapp-digest` | `cos-whatsapp-digest`  |
 | New Agent (any platform)  | "Quero criar um agente" or `/new-agent`                  | `new-agent`                 |
 | List Agents               | "Quais agentes eu já criei?" or `/list-agents`           | `list-agents`               |
+| Motion Sazonal de Produto | Fotos de produto + "faz um motion/reels de Natal…" or `/motion-sazonal` | `motion-sazonal` (outputs in `motion-studio/`) |
 
 **Slash commands available**: `/cos-setup`, `/cos-prepare-1on1 <member>`, `/cos-prepare-weekly`, `/cos-process-1on1 <member>`, `/cos-process-weekly`, `/cos-process-meeting`, `/cos-context-maintenance`, `/cos-session-sync`, `/cos-daily-brief`, `/cos-inbox-process`, `/cos-project-management`, `/cos-whatsapp-digest`, `/new-agent`, `/list-agents`
 

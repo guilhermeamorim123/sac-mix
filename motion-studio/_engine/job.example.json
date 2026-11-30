@@ -1,0 +1,41 @@
+{
+  "_doc": "Exemplo real: Reels Natal do Mixer BTOP BP-6015 (2026-11-30). Coordenadas em px no quadro 1080x1920. Topo 250px e base 420px são UI do Reels: não ponha texto ali. 'avoid' = caixa do produto onde partículas não caem. 'move' = zoom/dolly local (from->to, âncora ax/ay normalizada, dur em s). Cena 1 usa clips/a.mp4 se existir; senão anima o k1 com 'move'.",
+  "id": "N1BT",
+  "palette": {
+    "scrim": "#06120E",
+    "text": "#F6EEDE",
+    "accent": "#DEBA66",
+    "pill": "#0F3D2E",
+    "cta": "#8E1B2C"
+  },
+  "scenes": [
+    {
+      "move": {"from": 1.0, "to": 1.08, "ax": 0.5, "ay": 0.45, "dur": 5.4},
+      "particles": "snow", "n": 70, "avoid": [250, 150, 830, 1650],
+      "text": [
+        {"type": "title", "box": [700, 386, 1040, 0], "align": "right", "size": 110,
+         "lines": ["CHOCOLATE", "QUENTE"], "sub": ["cremoso em", "segundos"], "t_in": 0.9, "t_out": 4.6}
+      ]
+    },
+    {
+      "move": {"from": 1.0, "to": 1.07, "ax": 0.62, "ay": 0.30, "dur": 5.4},
+      "particles": "gold", "n": 70, "avoid": [470, 0, 1080, 1920],
+      "sweep": [0.8, 3.0],
+      "text": [
+        {"type": "pills", "x": 66, "y": 360, "step": 104, "size": 29,
+         "items": ["3 VELOCIDADES", "RECARREGÁVEL USB-C", "COPO DE 300 ML"], "t_in": 0.6, "t_out": 4.6}
+      ]
+    },
+    {
+      "move": {"from": 1.06, "to": 1.0, "ax": 0.60, "ay": 0.19, "dur": 3.0},
+      "particles": "snow", "n": 90, "avoid": [420, 330, 860, 1560],
+      "text": [
+        {"type": "title", "box": [90, 262, 990, 0], "align": "center", "size": 92,
+         "lines": ["O PRESENTE CERTO"], "t_in": 0.7},
+        {"type": "title", "box": [60, 400, 520, 0], "align": "left", "sub_size": 66, "scrim": false,
+         "sub": ["neste Natal"], "t_in": 0.9},
+        {"type": "cta", "x": 245, "y": 1130, "size": 36, "lines": ["GARANTA O SEU", "ANTES DO NATAL"], "t_in": 1.6}
+      ]
+    }
+  ]
+}
