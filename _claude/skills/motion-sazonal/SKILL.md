@@ -92,7 +92,15 @@ de fundo branco** girando em 3D, chips de spec pulando, cartela final com CTA (1
 - **Encerramento com logo é PADRÃO em todo vídeo** (pedido do Guilherme, 2026-11-30): 14,5–16,5 s, logo da marca entra com overshoot + varredura de luz + linha na cor do tema, quadro parado. Vídeo total = **16,5 s**. Logo oficial em `motion-studio/_engine/brand/<marca>.png` (PNG transparente; `brand_logo` no kinetic.json, padrão `mixconecta`). Se o arquivo não existir o motor usa um logotipo provisório em texto — **avise isso na entrega**.
 - Textos CURTOS, caixa alta, verbos de ação. Paleta do tema em `temas.md` (Natal: field `#C8102E`, dark `#0B0B0D`, ink `#E9C46A`).
 
-## Skills de apoio instalados (locais, em ~/.claude/skills — não existem na rotina da nuvem)
+## Skills OBRIGATÓRIOS em toda peça (regra do Guilherme, 2026-11-30: "sempre usa essas três skills e o /find-skills")
+Em **toda** criação de motion, nesta ordem:
+1. **`find-skills`** — `npx skills find "<tipo da peça> <tema>"` (ex.: "product motion christmas", "kinetic typography"). Mostre 1–3 candidatos novos relevantes; **instale só com OK do Guilherme** e só depois de revisar o SKILL.md (sem credenciais, sem envio de dados para fora).
+2. **`huashu-art-motion`** — escreva o storyboard (镜头表: tempo | objeto | ação | câmera | texto ≤8 palavras) antes de montar; rode o lint dele se der.
+3. **`bang-motion`** — aplique as leis de motion "vídeo, não slide" na montagem (kinetic.py) e use-o direto para peças hero que precisem de 3D/máscaras.
+4. **`claude` (claude-drawing)** — desenhe por código os fundos/grafismos/ícones do tema (0 crédito) — prefira isso às plates do Higgsfield quando o estilo for gráfico.
+Locais: já instalados em `~/.claude/skills`. **Na nuvem** instale no início: `npx -y skills add https://github.com/bangtutorial/bang-motion -a claude-code -y` (idem `alchaincyf/huashu-art-motion` e `cloveric/claude-drawing-skill`) e leia os SKILL.md deles direto do disco.
+
+## Skills de apoio instalados — detalhes
 Instalados em 2026-11-30 a pedido do Guilherme, revisados (MIT, sem exfiltração):
 - `bang-motion` (bangtutorial/bang-motion) — motion graphics no navegador (HTML+GSAP+Three.js) com leis de "vídeo, não slide": openers, kinetic typography, promos, explainers 9:16; exporta MP4 frame a frame (Node/puppeteer). Use para peças especiais/hero de campanha ou quando o kinetic.py não der conta (3D de verdade, máscaras complexas). Leia as "leis" dele antes de mexer no kinetic.py.
 - `huashu-art-motion` (alchaincyf) — 36 estilos de arte animada + gramáticas de explainer + lint de storyboard e QA (`镜头表` → `storyboard_lint.py`). Use o método de storyboard (1 linha por plano: objeto, ação, câmera, texto ≤8 palavras) para planejar peças novas.
