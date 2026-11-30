@@ -92,6 +92,12 @@ de fundo branco** girando em 3D, chips de spec pulando, cartela final com CTA (1
 - **Encerramento com logo é PADRÃO em todo vídeo** (pedido do Guilherme, 2026-11-30): 14,5–16,5 s, logo da marca entra com overshoot + varredura de luz + linha na cor do tema, quadro parado. Vídeo total = **16,5 s**. Logo oficial em `motion-studio/_engine/brand/<marca>.png` (PNG transparente; `brand_logo` no kinetic.json, padrão `mixconecta`). Se o arquivo não existir o motor usa um logotipo provisório em texto — **avise isso na entrega**.
 - Textos CURTOS, caixa alta, verbos de ação. Paleta do tema em `temas.md` (Natal: field `#C8102E`, dark `#0B0B0D`, ink `#E9C46A`).
 
+## Skills de apoio instalados (locais, em ~/.claude/skills — não existem na rotina da nuvem)
+Instalados em 2026-11-30 a pedido do Guilherme, revisados (MIT, sem exfiltração):
+- `bang-motion` (bangtutorial/bang-motion) — motion graphics no navegador (HTML+GSAP+Three.js) com leis de "vídeo, não slide": openers, kinetic typography, promos, explainers 9:16; exporta MP4 frame a frame (Node/puppeteer). Use para peças especiais/hero de campanha ou quando o kinetic.py não der conta (3D de verdade, máscaras complexas). Leia as "leis" dele antes de mexer no kinetic.py.
+- `huashu-art-motion` (alchaincyf) — 36 estilos de arte animada + gramáticas de explainer + lint de storyboard e QA (`镜头表` → `storyboard_lint.py`). Use o método de storyboard (1 linha por plano: objeto, ação, câmera, texto ≤8 palavras) para planejar peças novas.
+- `claude` / claude绘图 (cloveric/claude-drawing-skill) — o Claude "desenha" por código em 83 estilos (risografia, colagem, 3D suave, pop-art…), sem gerar imagem por IA. Use para fundos/grafismos ilustrados de tema (crédito zero) no lugar das plates do Higgsfield.
+
 ## Motor antigo (só se pedirem estilo calmo/cinematográfico)
 `motion-studio/_engine/render.py` + `job.json` (modelo: `_engine/job.example.json`). Pasta da peça com `keyframes/k1-3.png` e, se houver, `clips/a.mp4`.
 `python render.py <pasta> preview 2.5,7,12.5,14.5` → **olhe `qa/_sheet.jpg`** e ajuste `job.json` até nenhum texto tocar o produto; depois `python render.py <pasta>` e `python render.py <pasta> verify`.

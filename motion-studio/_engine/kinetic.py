@@ -240,6 +240,8 @@ class Kinetic:
         d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
         self.vig = Image.fromarray((np.clip(d - 0.55, 0, 1) * 150).astype(np.uint8), "L")
         self.logo = self._load_logo(J.get("brand_logo", "mixconecta"))
+        # cor fixa da marca no encerramento (igual em todos os vídeos, independe do tema)
+        self.brand_color = hexrgb(J.get("brand_color", {"mixconecta": "#19C44B"}.get(J.get("brand_logo", "mixconecta"), "#FFFFFF")))
         self.hits_flash = [0.5, 3.5, 6.5, 8.0, 12.5, OUTRO]
         self.hits_shake = [0.5, 1.5, 3.5, 8.0, 8.5, 9.0, 9.5]
 
@@ -266,12 +268,12 @@ class Kinetic:
         im = solid(self.logo_bg)
         k = out_back(u / 0.45, 1.6)
         lg = self.logo
-        s = min(1.0, (W * 0.62) / lg.width, 520 / lg.height)
+        s = min(1.2, (W * 0.80) / lg.width, 560 / lg.height)
         paste(im, lg, W / 2, H / 2 - 30, s * (0.7 + 0.3 * k), clamp(u / 0.15))
         lw = W * 0.34 * out_expo((u - 0.3) / 0.4)
         if lw > 1:
             ImageDraw.Draw(im).rectangle((W / 2 - lw / 2, H / 2 + lg.height * s / 2 + 30,
-                                          W / 2 + lw / 2, H / 2 + lg.height * s / 2 + 40), fill=C["field"])
+                                          W / 2 + lw / 2, H / 2 + lg.height * s / 2 + 40), fill=self.brand_color)
         sw = sweep_light(u, 0.35, 0.95)
         if sw is not None:
             im.alpha_composite(sw)
@@ -494,10 +496,14 @@ class Kinetic:
                 im = Image.alpha_composite(im.convert("RGBA"), fl)
         im = im.convert("RGB")
         # vinheta + grão (textura de câmera)
-        dark = Image.new("RGB", (W, H), (0, 0, 0))
-        im = Image.composite(dark, im, self.vig)
         g = self.grain[int(t * FPS) % len(self.grain)].resize((W, H))
-        arr = np.asarray(im).astype(np.int16) + (np.asarray(g).astype(np.int8).astype(np.int16))[..., None]
+        gr = np.asarray(g).astype(np.int8).astype(np.int16)
+        if t < OUTRO:                       # encerramento da marca fica limpo: sem vinheta, grão leve
+            dark = Image.new("RGB", (W, H), (0, 0, 0))
+            im = Image.composite(dark, im, self.vig)
+        else:
+            gr = gr // 3
+        arr = np.asarray(im).astype(np.int16) + gr[..., None]
         return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
 
 
