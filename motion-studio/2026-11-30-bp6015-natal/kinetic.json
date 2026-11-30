@@ -1,0 +1,15 @@
+{
+  "_doc": "Estilo editor-kinetic. Textos CURTOS e em caixa alta. field = cor de campo cheio (marca/tema), dark = fundo escuro, ink = destaque.",
+  "id": "N1BT-K",
+  "product_photo": "ref/BP-6015_07.jpg",
+  "glass_container": true,
+  "palette": {"field": "#C8102E", "dark": "#0B0B0D", "ink": "#E9C46A"},
+  "hook": ["CHOCOLATE QUENTE", "CREMOSO."],
+  "plate_tags": ["EM SEGUNDOS", "ESPUMA DE CAFETERIA", "PRESENTE DE NATAL"],
+  "brand_word": "BTOP",
+  "chips": ["3 VELOCIDADES", "RECARREGÁVEL USB-C", "COPO DE 300 ML"],
+  "verbs": ["ESPUMA.", "MISTURA.", "BATE."],
+  "behind_word": "NATAL",
+  "end_lines": ["O PRESENTE", "CERTO", "NESTE", "NATAL."],
+  "cta": ["GARANTA O SEU", "ANTES DO NATAL"]
+}

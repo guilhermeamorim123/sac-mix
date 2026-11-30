@@ -77,7 +77,21 @@ Sem resposta → não publicar. Lembre o Guilherme na próxima sessão.
 Resumo de 5 linhas: o que foi gerado, custo, status (aguardando / aprovado / publicado + link), pendências.
 Registre a peça em `motion-studio/log.md` (data, marca, produto, tema, status, link).
 
-## Motor de montagem
+## ESTILO PADRÃO: editor-kinetic (`_engine/kinetic.py`)
+O Guilherme rejeitou zoom lento + fade ("parado", "cara de IA"). Padrão agora é linguagem de editor:
+grade 120 BPM, planos de 0,5–1,5 s, punch-in, jump cut, whip com motion blur, flash/tremor no impacto,
+tipografia pesada gigante, campo cheio da cor do tema alternando com preto, **produto REAL recortado da foto
+de fundo branco** girando em 3D, chips de spec pulando, cartela final com CTA (13–15 s estável).
+- Config: `kinetic.json` (modelo `_engine/kinetic.example.json`): `product_photo` (foto de fundo branco),
+  `glass_container` (true se o produto tem copo/pote transparente), `palette` {field, dark, ink}, `hook` [2 linhas, palavra de impacto],
+  `plate_tags` [3], `brand_word`, `chips` [3 specs], `verbs` [3 verbos com ponto], `behind_word`, `end_lines` [4], `cta` [2].
+- Plates `keyframes/k1-3.png` (3 imagens IA de ambiente, ~6 créditos) são opcionais e entram como planos rápidos. **Clipe de vídeo IA não é mais necessário.**
+- `python kinetic.py <pasta> preview 0.9,1.7,2.4,3.9,5.9,7.2,8.7,10.2,11.6,14.5` → confira `qa/_kinetic.jpg` (recorte limpo, textos inteiros, nada cortando o produto).
+- Render: `python kinetic.py <pasta>` e depois recomprimir para o Instagram:
+  `ffmpeg -i kinetic.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -movflags +faststart -an final.mp4` (o grão deixa o bruto com ~190 Mbps).
+- Textos CURTOS, caixa alta, verbos de ação. Paleta do tema em `temas.md` (Natal: field `#C8102E`, dark `#0B0B0D`, ink `#E9C46A`).
+
+## Motor antigo (só se pedirem estilo calmo/cinematográfico)
 `motion-studio/_engine/render.py` + `job.json` (modelo: `_engine/job.example.json`). Pasta da peça com `keyframes/k1-3.png` e, se houver, `clips/a.mp4`.
 `python render.py <pasta> preview 2.5,7,12.5,14.5` → **olhe `qa/_sheet.jpg`** e ajuste `job.json` até nenhum texto tocar o produto; depois `python render.py <pasta>` e `python render.py <pasta> verify`.
 Dependências: `pip install pillow numpy imageio-ffmpeg`.
@@ -86,7 +100,8 @@ Dependências: `pip install pillow numpy imageio-ffmpeg`.
 Disparado pela tarefa agendada "Motion diário 9h". Diferenças do fluxo normal:
 - **Sem perguntas**: não há humano na hora. Decide sozinho produto, tema, textos e layout — dentro das regras de ouro.
 - **Produto**: sorteia uma subpasta (SKU) da pasta do Drive `1krzWzwOLjfIvrO9nFlHOYjjPWmFaUGd7` que **não** apareça nas últimas 60 mensagens de `#aprovacoes` (Slack, canal `C0CKB7HCZ8Q`). Fotos: `https://drive.google.com/uc?export=download&id=<fileId>`. Especificações: só o que estiver escrito nas imagens do anúncio (infográficos) — nada inventado; sem preço.
-- **Custo (misto)**: terça e sexta → 3 keyframes + 1 clipe IA (~43 cr); demais dias → 3 keyframes, **sem** clipe (~8 cr). Antes de gerar, confira `balance`; se < 150 créditos, rode sem clipe e avise; se < 20, não gere e avise.
+- **Estilo**: editor-kinetic (`kinetic.py`). Custo: só as 3 plates de ambiente (~6–8 cr/dia); **sem clipe de vídeo IA**. Antes de gerar, confira `balance`; se < 20 créditos, rode sem plates (só cards de cor + produto) e avise.
+- **Foto do produto**: escolha a foto de **fundo branco liso** com o produto inteiro; se nenhuma tiver fundo branco, sorteie outro SKU.
 - **Entrega**: sobe `reels.mp4` e `capa.jpg` no Slack `#aprovacoes` (upload de arquivo; se falhar, suba no Higgsfield via `media_upload` e mande o link), com marca, produto, tema, legenda e a linha `Responda: APROVO #ID ou AJUSTE #ID: ...`.
 - **Aprovações anteriores**: leia as respostas em `#aprovacoes` desde a última execução; liste no aviso do dia o que foi aprovado (para postagem manual até o Postiz existir) e aplique `AJUSTE` se houver (só a parte pedida, sem novo clipe IA salvo se o ajuste exigir).
 - **Nunca** posta no Instagram nem manda mensagem fora de `#aprovacoes`.
